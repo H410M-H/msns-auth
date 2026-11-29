@@ -1,29 +1,36 @@
-# MSNS-LMS with clerk Auth 
+# MSNS-Auth — Authenticated School LMS & Operations Portal
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+[![CI](https://github.com/H410M-H/msns-auth/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/H410M-H/msns-auth/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/msns-auth?include_prereleases&style=flat-square)](https://github.com/H410M-H/msns-auth/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/msns-auth?style=flat-square)](https://github.com/H410M-H/msns-auth/discussions)
 
-## What's next? How do I make an app with this?
+An intermediate milestone in the **MSNS-LMS** evolution built on the **T3 Stack**, adding unified user authentication, academic grading, Google Cloud Storage uploads, and an integrated school events/reminder calendar. (Evolved into production `H410M-H/msns-build` at [lms.msns.edu.pk](https://lms.msns.edu.pk)).
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## 📸 Visual Preview (Live Production Evolution — `lms.msns.edu.pk`)
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+![MSNS LMS Live Portal](docs/screenshots/lms-production.png)
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+## 🗄️ Data Architecture (17 Prisma Models)
 
-## Learn More
+- **Identity & Academics**: `User`, `Students`, `Employees`, `Sessions`, `StudentClass`, `Subject`, `ClassSubject`, `Grades`
+- **Finance & Payroll**: `Fees`, `FeeStudentClass`, `SalaryAssignment`, `SalaryIncrement`
+- **Events & Scheduling**: `Event`, `Tag`, `EventTag`, `Attendee`, `Reminder`
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+## 🛠️ Tech Stack
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js, React, TypeScript |
+| API & ORM | tRPC, Prisma ORM, PostgreSQL |
+| UI Components | Tailwind CSS, Radix UI primitives |
+| Storage & Infra | `@google-cloud/storage`, Docker (`dockerfile`) |
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## How do I deploy this?
-
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+```bash
+git clone https://github.com/H410M-H/msns-auth.git
+cd msns-auth
+npm ci
+cp .env.example .env    # Configure DATABASE_URL
+./start-database.sh
+npx prisma db push
+npm run dev
+```
